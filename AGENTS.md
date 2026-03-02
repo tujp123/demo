@@ -2,11 +2,25 @@
 
 ## Cursor Cloud specific instructions
 
-This is an empty "demo" repository containing only a `README.md`. There is no application code, build system, test framework, or services to run.
+This repository now contains a Spring Boot backend project (`Java 17`, Maven wrapper).
 
-- **No dependencies** to install (no `package.json`, `requirements.txt`, etc.)
-- **No services** to start
-- **No lint/test/build commands** available
-- System tools available: Node.js, npm, Python 3, git
+### Project setup
 
-When application code is added, update this file with relevant dev setup, lint, test, build, and run instructions.
+- Preferred build tool: Maven Wrapper (`./mvnw`)
+- Main language/runtime: Java 17+
+
+### Build / test commands
+
+- Run tests: `./mvnw test`
+- Build jar: `./mvnw clean package`
+
+### Run commands
+
+- Default run (local profile, H2 in-memory DB): `./mvnw spring-boot:run`
+- MySQL run:
+  `SPRING_PROFILES_ACTIVE=mysql MYSQL_HOST=localhost MYSQL_PORT=3306 MYSQL_DATABASE=demo_db MYSQL_USERNAME=root MYSQL_PASSWORD=root ./mvnw spring-boot:run`
+
+### Notes
+
+- There is no frontend in this repo.
+- For automated checks, prefer targeted Maven commands above.
